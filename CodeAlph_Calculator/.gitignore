@@ -23,11 +23,4 @@ build/
 .env.local
 .env.*.local
 
-# Personal assets (never commit photos or identity files)
-*.png
-*.jpg
-*.jpeg
-*.webp
-photo.png
-cv.pdf
-images/
+
