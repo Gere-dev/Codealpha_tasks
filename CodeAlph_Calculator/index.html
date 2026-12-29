@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <title> Scientific Calculator &amp; Converter | Gebretsadik Mehari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+
+<body>
+    <main class="chassis" aria-label="GM Scientific Calculator and Unit Converter" id="main">
+
+        <header class="top-plate">
+            <div class="brand-block">
+                <div class="brand-mark">GM<span class="model-tag"></span></div>
+                <span class="brand-sub">Scientific Calculator</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="segmented lang-switch" role="group" aria-label="Select language">
+                    <button type="button" class="seg-btn lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="seg-btn lang-btn" data-lang="ti">ትግርኛ</button>
+                    <button type="button" class="seg-btn lang-btn" data-lang="am">አማርኛ</button>
+                </div>
+
+                <div class="segmented view-tabs" role="tablist" aria-label="Mode">
+                    <button type="button" class="seg-btn view-tab active" data-view="calc" id="tabCalc">Calc</button>
+                    <button type="button" class="seg-btn view-tab" data-view="convert" id="tabConvert">Convert</button>
+                </div>
+
+                <button type="button" class="seg-btn theme-toggle" id="themeToggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">Theme</button>
+            </div>
+        </header>
+
+        <div class="hint-bar" id="hintText" aria-hidden="true"></div>
+
+
+        <section class="calc-deck" id="calcView">
+
+            <div class="lcd-bezel">
+                <div class="lcd-screen" role="region" aria-label="Calculator display">
+                    <div class="lcd-status-bar">
+                        <div class="lcd-flags">
+                            <span class="flag active" id="angleBadge">DEG</span>
+                            <span class="flag" id="invBadge" hidden>N^-1</span>
+                            <span class="flag mem" id="memIndicator" hidden>MEM</span>
+                        </div>
+                        <button type="button" class="lcd-copy" id="copyBtn" title="Copy result"
+                            aria-label="Copy result">COPY</button>
+                    </div>
+                    <div class="expression" id="expression">0</div>
+                    <div class="result" id="result">0</div>
+                </div>
+            </div>
+
+
+            <div class="control-strip">
+                <button type="button" class="hw-chip shift" id="invToggle"
+                    title="Inverse Functions">N^-1</button>
+                <button type="button" class="hw-chip angle active" id="angleToggle"
+                    title="Degrees / Radians">DEG</button>
+                <button type="button" class="hw-chip mem-btn" data-mem="MC">MC</button>
+                <button type="button" class="hw-chip mem-btn" data-mem="MR">MR</button>
+                <button type="button" class="hw-chip mem-btn" data-mem="M+">M+</button>
+                <button type="button" class="hw-chip mem-btn" data-mem="M-">M&minus;</button>
+            </div>
+
+
+            <div class="sci-grid" id="sciGrid">
+                <button type="button" class="keycap sci" data-fn="sin" data-inv="asin">sin</button>
+                <button type="button" class="keycap sci" data-fn="cos" data-inv="acos">cos</button>
+                <button type="button" class="keycap sci" data-fn="tan" data-inv="atan">tan</button>
+                <button type="button" class="keycap sci" data-fn="log" data-inv="pow10">log</button>
+                <button type="button" class="keycap sci" data-fn="ln" data-inv="expE">ln</button>
+
+                <button type="button" class="keycap sci" data-fn="sqrt" data-inv="cbrt">&radic;</button>
+                <button type="button" class="keycap sci" data-fn="sq" data-inv="cube">x&sup2;</button>
+                <button type="button" class="keycap sci" data-val="^">x&#x02B8;</button>
+                <button type="button" class="keycap sci" data-fn="invX">1/x</button>
+                <button type="button" class="keycap sci" data-fn="abs">|x|</button>
+
+                <button type="button" class="keycap sci" data-fn="fact">n!</button>
+                <button type="button" class="keycap sci" data-fn="nPr">nPr</button>
+                <button type="button" class="keycap sci" data-fn="nCr">nCr</button>
+                <button type="button" class="keycap sci" data-val="pi">&pi;</button>
+                <button type="button" class="keycap sci" data-val="e">e</button>
+            </div>
+
+
+            <div class="keypad">
+                <button type="button" class="keycap danger" data-action="clear" id="clearKey">AC</button>
+                <button type="button" class="keycap util" data-action="backspace" aria-label="Backspace">DEL</button>
+                <button type="button" class="keycap util" data-action="paren">( )</button>
+                <button type="button" class="keycap op" data-val="/">&divide;</button>
+
+                <button type="button" class="keycap num" data-val="7">7</button>
+                <button type="button" class="keycap num" data-val="8">8</button>
+                <button type="button" class="keycap num" data-val="9">9</button>
+                <button type="button" class="keycap op" data-val="*">&times;</button>
+
+                <button type="button" class="keycap num" data-val="4">4</button>
+                <button type="button" class="keycap num" data-val="5">5</button>
+                <button type="button" class="keycap num" data-val="6">6</button>
+                <button type="button" class="keycap op" data-val="-">&minus;</button>
+
+                <button type="button" class="keycap num" data-val="1">1</button>
+                <button type="button" class="keycap num" data-val="2">2</button>
+                <button type="button" class="keycap num" data-val="3">3</button>
+                <button type="button" class="keycap op" data-val="+">+</button>
+
+                <button type="button" class="keycap util" data-action="negate">&plusmn;</button>
+                <button type="button" class="keycap num" data-val="0">0</button>
+                <button type="button" class="keycap num" data-val=".">.</button>
+                <button type="button" class="keycap ans" data-action="ans">Ans</button>
+
+                <button type="button" class="keycap util" data-val="%">%</button>
+                <button type="button" class="keycap equals span-3" data-action="equals">=</button>
+            </div>
+        </section>
+
+
+        <section class="converter-deck" id="convertView" hidden>
+            <div class="conv-categories" role="tablist" aria-label="Conversion categories">
+                <button type="button" class="cat-pill active" data-cat="currency" id="catCurrency">ETB / USD</button>
+                <button type="button" class="cat-pill" data-cat="length" id="catLength">Length</button>
+                <button type="button" class="cat-pill" data-cat="mass" id="catMass">Mass</button>
+                <button type="button" class="cat-pill" data-cat="temp" id="catTemp">Temp</button>
+                <button type="button" class="cat-pill" data-cat="data" id="catData">Data</button>
+                <button type="button" class="cat-pill" data-cat="area" id="catArea">Area</button>
+                <button type="button" class="cat-pill" data-cat="volume" id="catVolume">Volume</button>
+                <button type="button" class="cat-pill" data-cat="speed" id="catSpeed">Speed</button>
+            </div>
+
+            <div class="rate-bar" id="rateBar">
+                <label for="usdRateInput" id="rateLabel">1 USD =</label>
+                <input type="number" id="usdRateInput" class="rate-input" step="0.01" min="0.01" value="130.00" />
+                <span class="rate-unit">ETB</span>
+            </div>
+
+            <div class="conv-card">
+                <div class="conv-group">
+                    <label class="conv-label" for="convFromVal" id="fromLabel">From</label>
+                    <div class="conv-row">
+                        <input type="number" id="convFromVal" class="conv-input" value="1" step="any" />
+                        <select id="convFromUnit" class="conv-select" aria-label="From unit"></select>
+                    </div>
+                </div>
+
+                <div class="swap-row">
+                    <button type="button" class="swap-btn" id="swapUnitsBtn" title="Swap units"
+                        aria-label="Swap units">&#x21C5;</button>
+                </div>
+
+                <div class="conv-group">
+                    <label class="conv-label" for="convToVal" id="toLabel">To</label>
+                    <div class="conv-row">
+                        <input type="text" id="convToVal" class="conv-input output" readonly />
+                        <select id="convToUnit" class="conv-select" aria-label="To unit"></select>
+                    </div>
+                </div>
+
+                <button type="button" class="send-calc-btn" id="sendToCalcBtn">Use Result in Calculator &rarr;</button>
+            </div>
+        </section>
+
+        <aside class="tape-panel" aria-label="Calculation history tape">
+            <div class="tape-header">
+                <span class="tape-title" id="historyHeading">Paper Tape</span>
+                <button type="button" class="tape-clear" id="clearHistoryBtn">Clear</button>
+            </div>
+            <ul class="history-list" id="historyList"></ul>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+
+</html>

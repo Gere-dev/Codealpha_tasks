@@ -1,0 +1,10 @@
+{
+    "name": "GM Scientific Calculator & Converter",
+    "short_name": "GM Calc",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0d1117",
+    "theme_color": "#0d1117",
+    "description": "Scientific calculator, unit converter, and currency converter",
+    "icons": []
+}

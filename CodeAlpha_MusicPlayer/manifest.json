@@ -1,0 +1,10 @@
+{
+    "name": "GM Studio Media Player",
+    "short_name": "GM Player",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#111318",
+    "theme_color": "#111318",
+    "description": "Audio and video media player with equalizer and playlist",
+    "icons": []
+}

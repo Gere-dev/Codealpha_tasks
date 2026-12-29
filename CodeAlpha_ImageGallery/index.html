@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GM Studio | Image Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+
+<body>
+    
+    <header class="studio-header">
+        <div class="brand">
+            <span class="badge">GM</span>
+            <h1>Image Gallery</h1>
+            <p>Curated visual collection of heritage, highlands, and craft.</p>
+        </div>
+
+        <div class="controls">
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="heritage">Heritage</button>
+                <button class="filter-btn" data-category="nature">Nature</button>
+                <button class="filter-btn" data-category="culture">Culture</button>
+            </div>
+
+            <div class="search-wrap">
+                <input type="search" id="photoSearch" placeholder="Search photos…" aria-label="Search photos" />
+            </div>
+
+            <select id="uploadCategory" class="filter-btn" aria-label="Category for new photo">
+                <option value="heritage">Heritage</option>
+                <option value="nature">Nature</option>
+                <option value="culture">Culture</option>
+            </select>
+
+            <label class="upload-btn" for="localUpload">+ Add Local Photo</label>
+            <input type="file" id="localUpload" accept="image/*" hidden />
+            <button type="button" class="filter-btn" id="slideshowBtn">Slideshow</button>
+        </div>    </header>
+
+    <main id="main">
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <div class="slideshow" id="slideshowOverlay" aria-hidden="true">
+        <div class="slideshow-content">
+            <button type="button" id="closeSlideshow" class="close-btn" aria-label="Close slideshow">&times;</button>
+            <img id="slideshowImg" src="" alt="" />
+            <div class="slideshow-footer">
+                <div>
+                    <h2 id="slideshowTitle"></h2>
+                    <p id="slideshowMeta"></p>
+                </div>
+                <div class="slideshow-controls">
+                    <button type="button" id="slideshowPrev" class="action-btn">Prev</button>
+                    <button type="button" id="slideshowPlayPause" class="action-btn">Pause</button>
+                    <button type="button" id="slideshowNext" class="action-btn">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-content">
+            <button class="close-btn" id="closeLightbox" aria-label="Close">&times;</button>
+            <img id="lightboxImg" src="" alt="" />
+            <div class="lightbox-footer">
+                <div>
+                    <h2 id="lightboxTitle"></h2>
+                    <p id="lightboxMeta"></p>
+                </div>
+                <div class="lightbox-actions">
+                    <button type="button" id="lightboxEditBtn" class="action-btn">Edit</button>
+                    <button type="button" id="lightboxDeleteBtn" class="action-btn danger">Delete</button>
+                    <a id="downloadBtn" class="download-btn" href="#" download>Download</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="editModal" aria-hidden="true">
+        <div class="edit-dialog">
+            <div class="edit-header">
+                <h2>Edit Photo Details</h2>
+                <button class="close-btn static-close" id="closeEditModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="editForm" class="edit-form">
+                <label>
+
+                    <input type="text" id="editTitle" required />
+                </label>
+                <label>
+
+                    <select id="editCategory">
+                        <option value="heritage">Heritage</option>
+                        <option value="nature">Nature</option>
+                        <option value="culture">Culture</option>
+                    </select>
+                </label>
+
+                <label>
+                    <input type="text" id="editLocation" />
+                </label>
+                <div class="edit-actions">
+                    <button type="button" id="cancelEditBtn" class="filter-btn">Cancel</button>
+                    <button type="submit" class="download-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+
+</html>

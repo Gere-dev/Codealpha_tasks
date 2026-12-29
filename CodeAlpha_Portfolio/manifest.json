@@ -1,0 +1,13 @@
+{
+    "name": "Gebretsadik Mehari — Frontend Developer Portfolio",
+    "short_name": "GM Portfolio",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0b0f19",
+    "theme_color": "#0b0f19",
+    "description": "Frontend developer portfolio — Gebretsadik Mehari",
+    "icons": [
+        { "src": "images/gm-logo.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "images/gm-logo.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

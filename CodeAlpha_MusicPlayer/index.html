@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111318" />
+    <title>GM Studio Media Player | Gebretsadik Mehari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+
+<body>
+    
+    <main class="player" aria-label="GM Audio and Video Media Player" id="main">
+        <div class="top-hairline" aria-hidden="true"></div>
+        <audio id="audio" preload="metadata"></audio>
+
+    
+        <header class="player-header">
+            <div class="header-left">
+                <div class="brand-block">
+                    <div class="brand-mark">GM<span class="model-tag"></span></div>
+                    <span class="brand-sub">Music &bull; Player</span>
+                </div>
+
+                <div class="lang-switch" role="group" aria-label="Select language">
+                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ti">ትግርኛ</button>
+                    <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <label class="upload-btn" for="fileInput" id="uploadLabel" title="Upload Audio or Video files">
+                    <span id="uploadBtnText">+ Add Audio / Video</span>
+                    <input type="file" id="fileInput"
+                        accept="audio/*,video/*,.mp4,.mkv,.webm,.mov,.avi,.3gp,.flv,.wmv,.m4v,.ogv,.ts,.mp3,.wav,.ogg,.m4a,.aac,.flac"
+                        multiple hidden />
+                </label>
+            </div>
+        </header>
+
+    
+        <div class="player-deck">
+            <section class="now-playing">
+            
+                <div class="disc-wrap" id="discStage" title="Swipe left/right on mobile to switch tracks">
+                    <div class="platter-ring">
+                        <div class="disc" id="disc">
+                            <div class="disc-center" id="discCenter">
+                                <div class="disc-hole"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+                </div>
+
+            
+                <div class="video-wrap" id="videoStage" hidden>
+                    <video id="video" playsinline preload="metadata"></video>
+                    <div class="video-overlay-controls">
+                        <button type="button" class="stage-btn" id="pipBtn" aria-label="Picture in Picture"
+                            title="Picture-in-Picture">&#x29C9;</button>
+                        <button type="button" class="stage-btn" id="fullscreenBtn" aria-label="Fullscreen video"
+                            title="Fullscreen (F)">&#x26F6;</button>
+                    </div>
+                </div>
+
+
+                <div class="vfd-bezel">
+                    <div class="vfd-screen">
+                        <div class="vfd-top">
+                            <span class="audio-mode" id="audioMode">READY</span>
+                            <canvas id="visualizer" class="visualizer" width="220" height="24"
+                                aria-hidden="true"></canvas>
+                        </div>
+                        <h1 class="song-title" id="songTitle">Choose a track</h1>
+                        <p class="song-artist" id="songArtist">Upload audio/video files or play from the playlist</p>
+                    </div>
+                </div>
+            </section>
+
+        
+            <section class="progress-section">
+                <input type="range" id="progress" class="slider" min="0" max="100" step="0.1" value="0"
+                    aria-label="Seek media" />
+                <div class="time-row">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+            </section>
+
+        
+            <section class="controls" aria-label="Playback controls">
+                <button type="button" class="ctrl-btn small" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false"
+                    title="Shuffle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 3 21 3 21 8" />
+                        <line x1="4" y1="20" x2="21" y2="3" />
+                        <polyline points="21 16 21 21 16 21" />
+                        <line x1="15" y1="15" x2="21" y2="21" />
+                        <line x1="4" y1="4" x2="9" y2="9" />
+                    </svg>
+                </button>
+
+                <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous" title="Previous (P)">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="19 20 9 12 19 4 19 20" />
+                        <rect x="5" y="4" width="2" height="16" />
+                    </svg>
+                </button>
+
+                <button type="button" class="ctrl-btn ctrl-play" id="playBtn" data-state="paused" aria-label="Play"
+                    title="Play / Pause (Space)">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="4" width="4" height="16" />
+                        <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                </button>
+
+                <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next" title="Next (N)">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 4 15 12 5 20 5 4" />
+                        <rect x="17" y="4" width="2" height="16" />
+                    </svg>
+                </button>
+
+                <button type="button" class="ctrl-btn small" id="stopBtn" aria-label="Stop" title="Stop">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="6" width="12" height="12" rx="2" />
+                    </svg>
+                </button>
+            </section>
+
+        
+            <section class="mode-bar" aria-label="Playback modes and audio tools">
+                <button type="button" class="mode-pill active" data-mode="play-all" id="modePlayAll">Play All</button>
+                <button type="button" class="mode-pill" data-mode="repeat-all" id="modeRepeatAll">Repeat All</button>
+                <button type="button" class="mode-pill" data-mode="single" id="modeSingle">Single Music</button>
+                <button type="button" class="tool-pill eq" id="eqBtn" title="3-Band Sound Equalizer">EQ: Flat</button>
+                <button type="button" class="tool-pill timer" id="sleepTimerBtn" title="Auto-Pause Sleep Timer">Sleep:
+                    Off</button>
+                <button type="button" class="speed-btn" id="speedBtn" title="Playback Speed (S)">1x</button>
+                <button type="button" class="download-pill" id="downloadCurrentBtn"
+                    title="Download current track">&#x2B07; Download</button>
+                <button type="button" class="delete-pill" id="deleteCurrentBtn" title="Delete current track">&#x2715;
+                    Delete</button>
+            </section>
+
+        
+            <section class="volume-section" aria-label="Volume control">
+                <button type="button" class="ctrl-btn small" id="muteBtn" aria-label="Mute" aria-pressed="false"
+                    title="Mute (M)">
+                    <svg class="icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    </svg>
+                    <svg class="icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                </button>
+
+                <button type="button" class="vol-step-btn" id="volDownBtn" aria-label="Decrease volume"
+                    title="Decrease Volume (-)">&minus;</button>
+
+                <input type="range" id="volume" class="slider volume" min="0" max="1" step="0.01" value="0.8"
+                    aria-label="Volume level" />
+
+                <button type="button" class="vol-step-btn" id="volUpBtn" aria-label="Increase volume"
+                    title="Increase Volume (+)">+</button>
+
+                <span class="volume-label" id="volumeLabel">80%</span>
+            </section>
+        </div>
+
+        <section class="playlist-section">
+            <div class="playlist-sticky-top">
+                <div class="playlist-header">
+                    <h2 class="playlist-title"><span id="playlistHeading">Playlist</span> (<span
+                            id="trackCount">0</span>)</h2>
+                    <div class="playlist-tools">
+                        <button type="button" class="tool-btn" id="playAllNowBtn">Play From Start</button>
+                        <button type="button" class="tool-btn danger" id="clearAllBtn">Clear All</button>
+                        <button type="button" class="tool-btn accent" id="resetPlaylistBtn" hidden>Restore
+                            Defaults</button>
+                    </div>
+                </div>
+
+        
+                <div class="url-box">
+                    <input type="url" id="mediaUrlInput" class="search-input"
+                        placeholder="Paste direct .mp4 or .mp3 URL to save..." aria-label="Direct media URL" />
+                    <button type="button" class="url-save-btn" id="addUrlBtn">Save URL</button>
+                </div>
+
+            
+                <div class="search-box">
+                    <input type="search" id="searchInput" class="search-input"
+                        placeholder="Search playlist by title or type..." aria-label="Search playlist" />
+                </div>
+
+                <div class="recent-wrap" id="recentWrap" hidden>
+                    <div class="recent-header">
+                        <h3 class="recent-title">Recently Played</h3>
+                        <button type="button" class="recent-clear" id="recentClear">Clear</button>
+                    </div>
+                    <ul class="recent-list" id="recentList"></ul>
+                </div>
+            </div>
+
+            <div class="storage-wrap" id="storageWrap" hidden>
+                <span class="storage-pill" id="storagePill">Storage: <span id="storageText">—</span></span>
+            </div>
+        </section>
+
+        <ul class="playlist" id="playlist"></ul>
+        </section>
+
+        <div class="hint" id="hintText" aria-hidden="true"></div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+
+</html>
