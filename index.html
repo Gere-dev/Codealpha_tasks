@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeAlpha Tasks | Gebretsadik Mehari</title>
+    <link rel="icon" type="image/png" href="images/gm-logo.png" />
+    <style>
+        :root { --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #8b949e; --accent: #f0b429; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(1200px 600px at 20% -10%, #1b2230, var(--bg));
+            color: var(--text); display: flex; align-items: center; justify-content: center; padding: 2rem;
+        }
+        .wrap { width: 100%; max-width: 720px; }
+        h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 .35rem; }
+        p.sub { color: var(--muted); margin: 0 0 1.75rem; }
+        .grid { display: grid; gap: .9rem; }
+        a.card {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            background: var(--panel); border: 1px solid #232a35; border-radius: 12px;
+            padding: 1.1rem 1.25rem; color: var(--text); text-decoration: none;
+            transition: transform .15s ease, border-color .15s ease;
+        }
+        a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .card .name { font-weight: 600; }
+        .card .desc { color: var(--muted); font-size: .85rem; }
+        .card .go { color: var(--accent); font-weight: 700; }
+        footer { margin-top: 1.75rem; color: var(--muted); font-size: .8rem; text-align: center; }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h1>CodeAlpha Tasks</h1>
+        <p class="sub">Gebretsadik Mehari — Frontend Developer. Pick a project to run it.</p>
+
+        <div class="grid">
+            <a class="card" href="CodeAlpha_Portfolio/index.html">
+                <div>
+                    <div class="name">Developer Portfolio</div>
+                    <div class="desc">Personal brand site with responsive layout.</div>
+                </div>
+                <span class="go">Open →</span>
+            </a>
+
+            <a class="card" href="CodeAlpha_ImageGallery/index.html">
+                <div>
+                    <div class="name">Image Gallery</div>
+                    <div class="desc">Filterable photo showcase with lightbox and uploads.</div>
+                </div>
+                <span class="go">Open →</span>
+            </a>
+
+            <a class="card" href="CodeAlpha_MusicPlayer/index.html">
+                <div>
+                    <div class="name">Media Player</div>
+                    <div class="desc">Audio/video player with equalizer and visualizer.</div>
+                </div>
+                <span class="go">Open →</span>
+            </a>
+
+            <a class="card" href="CodeAlph_Calculator/index.html">
+                <div>
+                    <div class="name">Scientific Calculator</div>
+                    <div class="desc">Calculator, converter, and history with keyboard support.</div>
+                </div>
+                <span class="go">Open →</span>
+            </a>
+        </div>
+
+        <footer>Submitted to CodeAlpha · <a href="https://github.com/Gere-dev/codealpha_tasks" style="color:#f0b429">Source repo</a></footer>
+    </div>
+</body>
+
+</html>
